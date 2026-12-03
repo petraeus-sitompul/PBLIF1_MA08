@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>SIGMA - Sistem Informasi Agenda Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CONTROL RADIO UNTUK NAVIGASI TAB -->
+    <input type="radio" name="main-nav" id="nav-login" class="nav-radio" checked>
+    <input type="radio" name="main-nav" id="nav-dash" class="nav-radio">
+    <input type="radio" name="main-nav" id="nav-anggota" class="nav-radio">
+    <input type="radio" name="main-nav" id="nav-kegiatan" class="nav-radio">
+
+    <!-- CONTROL CHECKBOX UNTUK POP-UP MODAL TAMBAH -->
+    <input type="checkbox" id="toggle-modal-anggota" class="modal-checkbox">
+    <input type="checkbox" id="toggle-modal-kegiatan" class="modal-checkbox">
+
+    <!-- 1. HALAMAN LOGIN -->
+    <div id="page-login">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>SIGMA</h1>
+                <p>Sistem Informasi Agenda Mahasiswa</p>
+            </div>
+            <form onsubmit="return false;">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Username / NIM</label>
+                    <input type="text" required placeholder="Masukkan identitas Anda...">
+                </div>
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label>Kata Sandi</label>
+                    <input type="password" required placeholder="Masukkan kata sandi...">
+                </div>
+                <label for="nav-dash" class="btn btn-primary" style="width: 100%; text-align: center; box-sizing: border-box;">Masuk ke Aplikasi</label>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. LAYOUT UTAMA APLIKASI -->
+    <div id="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">SIGMA</div>
+            <div class="menu-list">
+                <label for="nav-dash" class="menu-item item-dash">Dashboard</label>
+                <label for="nav-anggota" class="menu-item item-anggota">Pengurus & Anggota</label>
+                <label for="nav-kegiatan" class="menu-item item-kegiatan">Agenda Kegiatan</label>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div style="font-weight: 600; color: var(--text-muted);">Sistem Informasi Agenda Mahasiswa</div>
+                <div style="font-weight: 600; display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 35px; height: 35px; background: var(--bg-light); border-radius: 50%; display: flex; align-items:center; justify-content:center;">👨‍💻</div>
+                    <span>Admin</span>
+                    <label for="nav-login" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px; margin-left: 10px;">Keluar</label>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- TAB DASHBOARD -->
+                <section id="page-dashboard" class="page-content">
+                    <h1 class="page-title">Ringkasan Sistem</h1>
+                    <span class="page-subtitle">Pantau data aktivitas dan kepengurusan organisasi.</span>
+                    
+                    <div class="card-row">
+                        <div class="card"><span class="card-title">Total Agenda Kegiatan</span><span class="card-value">12</span></div>
+                        <div class="card"><span class="card-title">Total Anggota/Pengurus</span><span class="card-value">2</span></div>
+                        <div class="card"><span class="card-title">Total Peserta Terdaftar</span><span class="card-value">86</span></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3 style="margin-top: 0;">Agenda Kegiatan Terdekat</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama Kegiatan</th>
+                                    <th>Tanggal & Waktu</th>
+                                    <th>Lokasi</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>Rapat Organisasi</b></td>
+                                    <td>12 Sep 2026 - 09:00</td>
+                                    <td>Ruang GU 702</td>
+                                    <td><span class="badge" style="background:#e0f2fe; color:#075985;">Direncanakan</span></td>
+                                </tr>
+                                <tr>
+                                    <td><b>Workshop IT</b></td>
+                                    <td>15 Sep 2026 - 13:00</td>
+                                    <td>Ruang GU 705</td>
+                                    <td><span class="badge" style="background:#fef9c3; color:#854d0e;">Berlangsung</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- TAB ANGGOTA -->
+                <section id="page-anggota" class="page-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h1 class="page-title">Data Anggota</h1>
+                            <span class="page-subtitle">Kelola informasi pengurus dan anggota organisasi.</span>
+                        </div>
+                        <label for="toggle-modal-anggota" class="btn btn-primary">+ Tambah Anggota Baru</label>
+                    </div>
+                    <div class="panel">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NIM</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>Jabatan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>3312611106</td>
+                                    <td><b>Petraeus Sitompul</b></td>
+                                    <td><span class="badge">Ketua</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3312611105</td>
+                                    <td><b>Danishagam Cisco</b></td>
+                                    <td><span class="badge">Wakil Ketua</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- TAB KEGIATAN -->
+                <section id="page-kegiatan" class="page-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h1 class="page-title">Agenda Kegiatan</h1>
+                            <span class="page-subtitle">Kelola jadwal, kategori, PIC, dan status kegiatan.</span>
+                        </div>
+                        <label for="toggle-modal-kegiatan" class="btn btn-primary">+ Buat Kegiatan Baru</label>
+                    </div>
+                    
+                    <div class="panel">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama & Kategori</th>
+                                    <th>Jadwal Pelaksanaan</th>
+                                    <th>Lokasi & PIC</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>Rapat Organisasi</b><br><small style="color:#64748b;">Kategori: Rapat</small></td>
+                                    <td>12 Sep 2026<br><small style="color:#64748b;">Pukul 09:00</small></td>
+                                    <td>Ruang GU 702<br><small style="color:#64748b;">PIC: Petraeus Sitompul</small></td>
+                                    <td><span class="badge" style="background:#e0f2fe; color:#075985;">Direncanakan</span></td>
+                                </tr>
+                                <tr>
+                                    <td><b>Workshop IT</b><br><small style="color:#64748b;">Kategori: Pelatihan</small></td>
+                                    <td>15 Sep 2026<br><small style="color:#64748b;">Pukul 13:00</small></td>
+                                    <td>Ruang GU 705<br><small style="color:#64748b;">PIC: Danishagam Cisco</small></td>
+                                    <td><span class="badge" style="background:#fef9c3; color:#854d0e;">Berlangsung</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- POP-UP MODAL TAMBAH ANGGOTA -->
+    <div class="modal-overlay modal-anggota">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <div><h2>Form Profil Anggota</h2><p>Masukkan kelengkapan data identitas anggota baru.</p></div>
+                <label for="toggle-modal-anggota" class="close-btn">&times;</label>
+            </div>
+            <form onsubmit="return false;">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>NIM</label>
+                    <input type="number" placeholder="Contoh: 3312611105">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Nama lengkap sesuai KTM">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Jabatan</label>
+                    <select><option>Ketua</option><option>Wakil Ketua</option><option>Anggota Aktif</option></select>
+                </div>
+                <div class="modal-footer">
+                    <label for="toggle-modal-anggota" class="btn btn-secondary">Batal</label>
+                    <label for="toggle-modal-anggota" class="btn btn-primary">Simpan Data</label>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- POP-UP MODAL TAMBAH KEGIATAN -->
+    <div class="modal-overlay modal-kegiatan">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div><h2>Formulir Agenda Kegiatan</h2><p>Isi rincian kegiatan secara lengkap.</p></div>
+                <label for="toggle-modal-kegiatan" class="close-btn">&times;</label>
+            </div>
+            <form onsubmit="return false;">
+                <div class="form-grid">
+                    <div class="form-group full-width"><label>Nama Kegiatan</label><input type="text" placeholder="Misal: Rapat Kerja Tahun 2026"></div>
+                    <div class="form-group"><label>Tanggal Pelaksanaan</label><input type="date"></div>
+                    <div class="form-group"><label>Jam Pelaksanaan</label><input type="time"></div>
+                    <div class="form-group"><label>Kategori</label><select><option>Rapat</option><option>Pelatihan</option></select></div>
+                    <div class="form-group"><label>PIC</label><select><option>Petraeus Sitompul</option><option>Danishagam Cisco</option></select></div>
+                    <div class="form-group"><label>Lokasi / Ruangan</label><input type="text" placeholder="Misal: Ruang GU 702"></div>
+                    <div class="form-group"><label>Status Kegiatan</label><select><option>Direncanakan</option><option>Berlangsung</option><option>Selesai</option></select></div>
+                    <div class="form-group full-width"><label>Deskripsi Singkat</label><textarea rows="3" placeholder="Keterangan tambahan..."></textarea></div>
+                </div>
+                <div class="modal-footer">
+                    <label for="toggle-modal-kegiatan" class="btn btn-secondary">Batal</label>
+                    <label for="toggle-modal-kegiatan" class="btn btn-primary">Simpan Agenda</label>
+                </div>
+            </form>
+        </div>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
